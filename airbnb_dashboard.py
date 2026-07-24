@@ -1,6 +1,6 @@
 import math
+import joblib
 import pickle
-
 import pandas as pd
 import streamlit as st
 
@@ -23,8 +23,7 @@ st.set_page_config(
 @st.cache_resource
 def load_model():
 
-    with open("airbnb_price_model.pkl", "rb") as file:
-        price_model = pickle.load(file)
+    price_model = joblib.load("airbnb_price_model.pkl")
 
     with open("price_columns.pkl", "rb") as file:
         price_columns = pickle.load(file)
